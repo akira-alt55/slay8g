@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120b05">
+<title>Slay 8-Г · Номинации</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120b05;--card:#221407;--gold:#f5c451;--orange:#ff8a1f;--text:#fff4df;--muted:#c9a974;--line:rgba(245,196,81,.28);
+--grad:linear-gradient(120deg,#ffe29a 0%,#f5c451 38%,#ff8a1f 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(800px 500px at 90% -10%,rgba(255,138,31,.3),transparent 60%),radial-gradient(700px 500px at -10% 15%,rgba(245,196,81,.2),transparent 60%),var(--bg);background-attachment:fixed}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:10;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:rgba(18,11,5,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font:800 18px Unbounded,Manrope,sans-serif}
+.pill{border:1px solid var(--line);background:transparent;color:var(--gold);border-radius:99px;padding:7px 14px;font:600 13px Manrope,sans-serif;cursor:pointer}
+.pill:hover{border-color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 190px;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.slide{text-align:center}
+.step{display:inline-block;font:600 12px Manrope;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding:4px 12px;border:1px solid var(--line);border-radius:99px}
+.big{font-size:54px;margin:12px 0 0;filter:drop-shadow(0 0 20px rgba(255,150,30,.6))}
+h1{font:800 clamp(24px,6.5vw,38px)/1.15 Unbounded,Manrope,sans-serif;margin:6px 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.cand{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),var(--card);color:var(--text);font:700 15px Manrope,sans-serif;cursor:pointer;transition:.2s}
+.cand:hover{transform:translateY(-3px);border-color:var(--gold)}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 26px Unbounded,sans-serif;color:#2a1600}
+.cand.sel{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:2px solid transparent;box-shadow:0 10px 30px rgba(255,138,31,.3);transform:scale(1.03)}
+.cand.sel::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#2a1600;font-weight:800;display:grid;place-items:center;font-size:14px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(18,11,5,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.dock .in{max-width:760px;margin:0 auto}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{position:relative;flex:none;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer}
+.chip.act{background:var(--grad);border-color:transparent;box-shadow:0 4px 16px rgba(255,138,31,.4)}
+.chip.ok::after{content:"✓";position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#2a1600;font:800 11px/18px Manrope;text-align:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prog{flex:1;text-align:center;color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:99px;padding:12px 24px;font:800 15px Manrope,sans-serif;color:#2a1600;background:var(--grad);cursor:pointer;box-shadow:0 6px 20px rgba(255,138,31,.3)}
+.btn:disabled{opacity:.35;box-shadow:none;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line);box-shadow:none}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad)}
+.card h2{font:800 17px Unbounded,Manrope,sans-serif;margin:0 0 10px}
+.rev{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.rev:first-of-type{border-top:0}
+.rev .t{flex:1;min-width:0}
+.rev small{color:var(--muted);display:block}
+.rev b{display:block}
+.miss{color:#ff9d6b}
+.row{margin:12px 0}
+.row .top{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.track{height:12px;border-radius:8px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:8px;background:rgba(245,196,81,.5);transition:width .6s}
+.row.lead .track i{background:var(--grad)}
+.tag{display:inline-block;font:600 12px Manrope;padding:3px 10px;border-radius:99px;background:rgba(245,196,81,.15);color:var(--gold);margin-bottom:8px}
+.done{text-align:center;padding:70px 10px}
+.done .big{font-size:70px}
+textarea{width:100%;min-height:300px;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:500 15px/1.5 Manrope,sans-serif;resize:vertical}
+.hint{color:var(--muted);font-size:13px;white-space:pre-line}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;z-index:30}
+.modal{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:24px;max-width:360px;width:100%}
+.modal h3{font:800 18px Unbounded,Manrope,sans-serif;margin:0 0 6px}
+.modal p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.modal input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:700 20px Manrope;letter-spacing:5px;text-align:center;margin-bottom:10px}
+.modal input.txt{letter-spacing:0;font-size:16px;text-align:left;font-weight:500}
+.dl{text-align:center;color:var(--gold);font:600 13px Manrope,sans-serif;margin:0 0 14px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:rgba(245,196,81,.07)}
+.err{color:#ff8a6b;font-size:13px;min-height:18px}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.slide.main .big{font-size:76px;animation:glow 2.2s ease-in-out infinite}
+.slide.main h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide.main .cand{border-color:var(--gold);box-shadow:0 0 0 1px rgba(245,196,81,.3),0 8px 26px rgba(255,138,31,.15)}
+.slide.main .sub{color:var(--gold);font-weight:600}
+.crownTag{display:inline-block;margin:0 0 10px;padding:5px 16px;border-radius:99px;background:var(--grad);color:#2a1600;font:800 11px Manrope,sans-serif;letter-spacing:.12em;box-shadow:0 4px 18px rgba(255,138,31,.45)}
+.chip.main{border-color:var(--gold);animation:pulse 2s ease-in-out infinite}
+.card.main{border-color:var(--gold);box-shadow:0 0 34px rgba(255,138,31,.22)}
+@keyframes glow{50%{filter:drop-shadow(0 0 34px rgba(255,170,40,.95))}}
+@keyframes pulse{50%{box-shadow:0 0 16px rgba(245,196,81,.7)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="brand grad">SLAY 8-Г</div><button class="pill" id="authorBtn">🔑 Автор</button></div></header>
+<main id="main"></main>
+<div id="dockBox"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ============ ХРАНИЛИЩЕ ============
+   Голоса и номинации хранятся в Supabase. Ключ ниже публичный, он безопасен для сайта:
+   доступ ограничивают правила (RLS), которые вы выполнили в SQL Editor. */
+const mem={};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+async function sha(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("slay8g:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return"p:"+btoa(unescape(encodeURIComponent(s)))}}
+
+const DEFAULT_TEXT=`🎮 Найкращий геймер класу
+Денис Шендриченко, Кирило Климчук, Дмитро Свінцицький, Андрій Глущенко, Артем Семко, Вікторія Горбатюк
+Хто завжди виграє катку
+
+🧠 Мозок класу
+Маргарита Бесараба, Анна Рацюк, Денис Шендриченко, Андрій Глущенко, Олександра Гуліцька, Катерина Домінська
+Знає все й навіть більше
+
+🏅 Спорт класу
+Андрій Глущенко, Олександр Близнюк, Яна Свінцицька, Соломія Котик, Костянтин Гамов, Ілля Дубравський
+Найсильніший і найшвидший
+
+⚽ Футболіст класу
+Андрій Глущенко, Костянтин Гамов, Денис Шендриченко, Артем Семко, Олександр Близнюк, Максим Ткачук
+Король газону
+
+🏐 Волейболіст класу
+Соломія Котик, Яна Свінцицька, Олександр Близнюк, Костянтин Гамов, Кирило Климчук, Андрій Глущенко
+Подача, блок, перемога
+
+💛 Добряк класу
+Олександр Близнюк, Костянтин Лагутін, Максим Ткачук, Соломія Котик, Кирило Климчук
+Завжди допоможе й підтримає
+
+🎤 Голос класу
+Анна Рацюк, Андрій Глущенко, Кирило Климчук, Вікторія Тупальська, Артем Чернявський
+Хто співає найкраще
+
+🎨 Творчість класу
+Катерина Домінська, Маргарита Бесараба, Олександра Гуліцька, Костянтин Лагутін
+Креатив на максимум
+
+👗 Стиль класу
+Кирило Климчук, Олександр Близнюк, Олександра Гуліцька, Вікторія Тупальська, Вікторія Горбатюк, Артем Чернявський
+Чий образ завжди вогонь
+
+😂 Мем класу
+Ілля Дубравський, Андрій Глущенко, Артем Семко, Кирило Климчук, Анна Рацюк, Костянтин Лагутін, Костянтин Гамов
+Найсмішніший у класі
+
+💞 Пара класу
+Олександр Близнюк + Соломія Котик, Артем Семко + Яна Свінцицька, Андрій Глущенко + Артем Семко, Кирило Климчук + Софія Красуцька, Андрій Глущенко + Кирило Климчук, Костянтин Лагутін + Олександра Гуліцька, Вікторія Тупальська + Артем Чернявський
+Хто разом краще за всіх
+
+!👑 Король класу
+Денис Шендриченко, Андрій Глущенко, Кирило Климчук, Костянтин Гамов, Костянтин Лагутін, Артем Чернявський, Дмитро Свінцицький, Олександр Близнюк, Артем Семко, Ілля Дубравський, Максим Ткачук
+Головна номінація
+
+!👸 Королева класу
+Вікторія Тупальська, Соломія Котик, Яна Свінцицька, Олександра Гуліцька, Маргарита Бесараба, Катерина Домінська, Анна Рацюк, Софія Красуцька, Анна Рудовська, Вікторія Горбатюк
+Головна номінація`;
+
+function parse(t){
+  return t.split(/\n\s*\n/).map(b=>b.trim().split("\n").map(s=>s.trim())).filter(l=>l.length>=2&&l[1]).map((l,i)=>{
+    const star=l[0].startsWith("!");if(star)l[0]=l[0].slice(1).trim();
+    const m=l[0].match(/^(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)?\s*(.*)$/u);
+    return{id:"n"+i,emoji:m[1]||"🏅",title:m[2]||"Номинация",sub:l[2]||"",main:star,cands:l[1].split(",").map(s=>s.trim()).filter(Boolean)};
+  });
+}
+const SUPABASE_URL="https://ctmxbpmssodiiiunnpyf.supabase.co";
+const SUPABASE_KEY="sb_publishable_UFUpwRhvwko_boK5X9n-cg_MLdGBtMQ";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)});
+const Store={
+  async loadNomsText(){
+    try{const{data,error}=await sb.from("settings").select("value").eq("key","noms").maybeSingle();
+      if(!error&&data&&data.value)return data.value}catch(e){}
+    return DEFAULT_TEXT;
+  },
+  hasVoted(){return ls.get("slay_done")==="1"},
+  async submit(ch){
+    const ballot=uuid();
+    const rows=Object.entries(ch).map(([n,c])=>({ballot,nomination:n,candidate:c}));
+    const{error}=await sb.from("votes").insert(rows);
+    if(error)throw error;
+    ls.set("slay_done","1");
+  },
+  async isAuthor(){try{const{data}=await sb.auth.getSession();return!!data.session}catch(e){return false}},
+  async login(email,password){const{error}=await sb.auth.signInWithPassword({email,password});return error?error.message:null},
+  async logout(){try{await sb.auth.signOut()}catch(e){}},
+  async results(){
+    const votes={},ballots=new Set();let from=0;
+    for(;;){
+      const{data,error}=await sb.from("votes").select("ballot,nomination,candidate").order("id").range(from,from+999);
+      if(error)return{votes,n:0,error:error.message};
+      data.forEach(r=>{ballots.add(r.ballot);const v=votes[r.nomination]=votes[r.nomination]||{};v[r.candidate]=(v[r.candidate]||0)+1});
+      if(data.length<1000)break;from+=1000;
+    }
+    return{votes,n:ballots.size};
+  },
+  async saveNoms(t){
+    const a=await sb.from("settings").upsert({key:"noms",value:t});if(a.error)throw a.error;
+    const b=await sb.from("votes").delete().gt("id",0);if(b.error)throw b.error;
+    ls.del("slay_draft");ls.del("slay_done");
+  },
+  async reset(){const b=await sb.from("votes").delete().gt("id",0);if(b.error)throw b.error;ls.del("slay_done");ls.del("slay_draft")}
+};
+
+/* ============ ИНТЕРФЕЙС ============ */
+const main=document.getElementById("main"),dockBox=document.getElementById("dockBox");
+/* Голосование закрывается 21 декабря 2026 в 08:00 по Киеву.
+   Если меняете время, поменяйте его и в SQL-правиле в Supabase. */
+const DEADLINE=new Date("2026-12-21T08:00:00+02:00");
+let forceClosed=false;
+const closed=()=>forceClosed||Date.now()>=DEADLINE.getTime();
+function dlText(){
+  if(closed())return"🔒 Голосование завершено";
+  const m=Math.max(0,Math.floor((DEADLINE-Date.now())/60000)),d=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;
+  return"⏳ Голосование до 21 декабря, 08:00 · осталось "+(d?d+" д ":"")+hh+" ч "+mm+" мин";
+}
+const deadlineBar=()=>h("div",{class:"dl"},dlText());
+let nomsText=DEFAULT_TEXT,noms=parse(DEFAULT_TEXT),idx=0,view="vote",isAuthor=false,authorTab="res";
+let choices=JSON.parse(ls.get("slay_draft")||"{}");
+
+function h(tag,a={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(a)){if(k==="class")e.className=v;else if(k.startsWith("on"))e[k]=v;else e.setAttribute(k,v)}kids.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c)));return e}
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+function avatar(name,size){
+  let s=0;for(const c of name)s=(s*31+c.charCodeAt(0))%360;
+  const hue=28+(s%30),hue2=40+(s%20);
+  const parts=name.split(" + ");const a=h("div",{class:"av"},parts.map(x=>(x[0]||"?").toUpperCase()).join("&"));if(parts.length>1)a.style.fontSize=(size?size*.3:20)+"px";
+  a.style.background=`linear-gradient(135deg,hsl(${hue2} 95% 70%),hsl(${hue} 95% 55%))`;
+  if(size){a.style.width=a.style.height=size+"px";a.style.fontSize=size*.4+"px"}
+  return a;
+}
+function render(){
+  main.textContent="";dockBox.textContent="";
+  main.style.animation="none";void main.offsetWidth;main.style.animation="";
+  window.scrollTo(0,0);
+  if(isAuthor)return renderAuthor();
+  if(Store.hasVoted())return renderDone();
+  if(closed())return renderClosed();
+  if(view==="review")renderReview();else renderVote();
+  main.prepend(deadlineBar());
+}
+function renderClosed(){
+  main.append(h("div",{class:"done"},h("div",{class:"big"},"🔒"),h("h1",{},h("span",{class:"grad"},"Голосование завершено")),
+    h("p",{class:"sub"},"Приём голосов закончился 21 декабря в 08:00. Итоги узнаете от автора.")));
+}
+function go(i){idx=i;view="vote";render()}
+function pick(n,i){
+  const fresh=choices[n.id]===undefined;
+  choices[n.id]=i;ls.set("slay_draft",JSON.stringify(choices));buzz();
+  render();
+  if(fresh)setTimeout(()=>{if(idx<noms.length-1)go(idx+1);else{view="review";render()}},380);
+}
+function renderVote(){
+  const n=noms[idx];
+  const grid=h("div",{class:"grid"});
+  n.cands.forEach((name,i)=>{
+    const b=h("button",{class:"cand"+(choices[n.id]===i?" sel":""),type:"button"},avatar(name),name);
+    b.onclick=()=>pick(n,i);grid.append(b);
+  });
+  main.append(h("section",{class:"slide"+(n.main?" main":"")},
+    n.main?h("div",{class:"crownTag"},"✨ ГЛАВНАЯ НОМИНАЦИЯ ✨"):"",
+    h("div",{class:"step"},`Номинация ${idx+1} из ${noms.length}`),
+    h("div",{class:"big"},n.emoji),h("h1",{},n.title),
+    h("p",{class:"sub"},n.sub||"Выберите одного"),grid));
+  const chips=h("div",{class:"chips"});
+  noms.forEach((x,i)=>{
+    const c=h("button",{class:"chip"+(x.main?" main":"")+(i===idx?" act":"")+(choices[x.id]!==undefined?" ok":""),title:x.title},x.emoji);
+    c.onclick=()=>go(i);chips.append(c);
+  });
+  const got=Object.keys(choices).length;
+  const prev=h("button",{class:"btn ghost"},"←");prev.onclick=()=>go(idx-1);if(idx===0)prev.disabled=true;
+  const last=idx===noms.length-1;
+  const next=h("button",{class:"btn"},last?"Проверить":"Далее →");
+  next.onclick=()=>{if(last){view="review";render()}else go(idx+1)};
+  dockBox.append(h("div",{class:"dock"},h("div",{class:"in"},chips,h("div",{class:"nav"},prev,h("div",{class:"prog"},`Выбрано ${got} из ${noms.length}`),next))));
+  setTimeout(()=>{const a=chips.querySelector(".act");a&&a.scrollIntoView({inline:"center",block:"nearest"})},0);
+}
+function renderReview(){
+  const card=h("div",{class:"card"},h("h2",{},"Ваш выбор"));
+  noms.forEach((n,i)=>{
+    const c=choices[n.id],has=c!==undefined;
+    const r=h("div",{class:"rev"},has?avatar(n.cands[c],44):h("div",{class:"big",style:"font-size:30px;margin:0"},n.emoji),
+      h("div",{class:"t"},h("small",{},(n.main?"★ ":"")+n.emoji+" "+n.title),has?h("b",{},n.cands[c]):h("b",{class:"miss"},"не выбрано")));
+    const ed=h("button",{class:"pill"},has?"Изменить":"Выбрать");ed.onclick=()=>go(i);
+    r.append(ed);card.append(r);
+  });
+  main.append(h("section",{class:"slide"},h("div",{class:"big"},"✨"),h("h1",{},"Всё верно?"),h("p",{class:"sub"},"Проверьте выбор и отправьте голоса")),card);
+  const back=h("button",{class:"btn ghost"},"← Назад");back.onclick=()=>go(noms.length-1);
+  const got=Object.keys(choices).length;
+  const send=h("button",{class:"btn"},"Отправить 🚀");if(!got)send.disabled=true;
+  send.onclick=async()=>{if(closed()){render();return}send.disabled=true;send.textContent="Отправляю…";try{await Store.submit(choices);ls.del("slay_draft");render()}catch(e){if(e&&e.code==="42501"){forceClosed=true;render();return}send.disabled=false;send.textContent="Отправить 🚀";alert("Не удалось отправить голоса. Проверьте интернет и попробуйте ещё раз.")}};
+  dockBox.append(h("div",{class:"dock"},h("div",{class:"in"},h("div",{class:"nav"},back,h("div",{class:"prog"},`Выбрано ${got} из ${noms.length}`),send))));
+}
+function renderDone(){
+  main.append(h("div",{class:"done"},h("div",{class:"big"},"👑"),h("h1",{},h("span",{class:"grad"},"Спасибо!")),h("p",{class:"sub"},"Голоса приняты. Итоги узнаете от автора.")));
+}
+
+/* ----- Режим автора ----- */
+async function renderAuthor(){
+  const {votes,n,error:rerr}=await Store.results();
+  if(authorTab==="res"){
+    main.append(h("section",{class:"slide"},h("div",{class:"big"},"🏆"),h("h1",{},h("span",{class:"grad"},"Результаты")),
+      h("p",{class:"sub"},`Проголосовало: ${n}. ${closed()?"Голосование завершено.":"Голосование открыто до 21 декабря, 08:00."} Это видите только вы.`)));
+    if(rerr)main.append(h("div",{class:"card"},h("p",{class:"hint"},"Ошибка базы: "+rerr+"\nПроверьте, что SQL выполнен и вы вошли как автор.")));
+    noms.forEach(nm=>{
+      const r=votes[nm.id]||{},counts=nm.cands.map((_,i)=>r[i]||0),total=counts.reduce((a,b)=>a+b,0),max=Math.max(...counts);
+      const card=h("div",{class:"card"+(nm.main?" main":"")},h("span",{class:"tag"},(nm.main?"★ Главная · ":"")+"Голосов: "+total),h("h2",{},nm.emoji+" "+nm.title));
+      nm.cands.map((name,i)=>({name,c:counts[i]})).sort((a,b)=>b.c-a.c).forEach(o=>{
+        const pct=total?Math.round(o.c/total*100):0,lead=total>0&&o.c===max,fill=h("i");
+        card.append(h("div",{class:"row"+(lead?" lead":"")},h("div",{class:"top"},h("span",{},(lead?"👑 ":"")+o.name),h("span",{},o.c+" · "+pct+"%")),h("div",{class:"track"},fill)));
+        requestAnimationFrame(()=>requestAnimationFrame(()=>fill.style.width=pct+"%"));
+      });
+      main.append(card);
+    });
+    const tools=h("div",{class:"tools"});
+    const u=h("button",{class:"pill"},"🔄 Обновить");u.onclick=()=>render();
+    const r=h("button",{class:"pill"},"Сбросить голоса");r.onclick=async()=>{if(confirm("Удалить все голоса?")){try{await Store.reset();render()}catch(e){alert("Не удалось удалить: "+e.message)}}};
+    tools.append(u,r);main.append(tools);
+  }else{
+    const ta=h("textarea",{});ta.value=nomsText;
+    const save=h("button",{class:"btn"},"Сохранить");
+    save.onclick=async()=>{
+      if(!parse(ta.value).length){alert("Нужна хотя бы одна номинация: название и кандидаты");return}
+      if(!confirm("После сохранения прежние голоса будут сброшены. Продолжить?"))return;
+      try{await Store.saveNoms(ta.value)}catch(e){alert("Не удалось сохранить: "+e.message);return}
+      nomsText=ta.value;noms=parse(nomsText);choices={};idx=0;authorTab="res";render();
+    };
+    main.append(h("section",{class:"slide"},h("div",{class:"big"},"✏️"),h("h1",{},"Номинации")),
+      h("div",{class:"card"},h("p",{class:"hint"},"Формат: номинации отделяйте пустой строкой.\n1-я строка: эмодзи и название\n2-я строка: кандидаты через запятую\n3-я строка (необязательно): подпись\nЧтобы выделить главную номинацию, поставьте ! перед эмодзи"),ta,h("div",{class:"acts"},save)));
+  }
+  const nav=(k,label)=>{const b=h("button",{class:"btn"+(authorTab===k?"":" ghost")},label);b.onclick=()=>{authorTab=k;render()};return b};
+  const out=h("button",{class:"btn ghost"},"Выйти");out.onclick=async()=>{await Store.logout();isAuthor=false;sync();render()};
+  dockBox.append(h("div",{class:"dock"},h("div",{class:"in"},h("div",{class:"nav"},nav("res","📊 Итоги"),nav("edit","✏️ Номинации"),out))));
+}
+function sync(){document.getElementById("authorBtn").textContent=isAuthor?"🔓 Вы автор":"🔑 Автор"}
+document.getElementById("authorBtn").onclick=async()=>{
+  if(isAuthor){authorTab="res";return render()}
+  const email=h("input",{type:"email",class:"txt",placeholder:"Почта",autocomplete:"username"});
+  const pw=h("input",{type:"password",class:"txt",placeholder:"Пароль",autocomplete:"current-password"});
+  const err=h("div",{class:"err"}),ok=h("button",{class:"btn"},"Войти"),cancel=h("button",{class:"btn ghost"},"Отмена");
+  const ov=h("div",{class:"overlay"},h("div",{class:"modal"},h("h3",{},"Вход для автора 👑"),
+    h("p",{},"Почта и пароль, которые вы создали в Supabase."),email,pw,err,h("div",{class:"acts"},cancel,ok)));
+  cancel.onclick=()=>ov.remove();
+  ok.onclick=async()=>{
+    err.textContent="";ok.disabled=true;
+    const e=await Store.login(email.value.trim(),pw.value);
+    ok.disabled=false;
+    if(e){err.textContent="Не удалось войти: "+e;return}
+    isAuthor=true;authorTab="res";sync();ov.remove();render();
+  };
+  pw.onkeydown=e=>{if(e.key==="Enter")ok.click()};
+  document.body.append(ov);email.focus();
+};
+(async()=>{
+  main.append(h("div",{class:"done"},h("div",{class:"big"},"👑"),h("p",{class:"sub"},"Завантаження…")));
+  nomsText=await Store.loadNomsText();noms=parse(nomsText);
+  isAuthor=await Store.isAuthor();sync();
+  render();
+  let was=closed();
+  setInterval(()=>{
+    document.querySelectorAll(".dl").forEach(e=>e.textContent=dlText());
+    if(!was&&closed()){was=true;if(!isAuthor)render()}
+  },20000);
+})();
+</script>
+</body>
+</html>
